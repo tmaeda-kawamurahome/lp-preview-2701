@@ -124,7 +124,7 @@
   function textU() { return text ? (text.two ? Math.min(0.84 * (W / H), 0.55, Math.max(0.36, (H - 457) / 0.655 / H)) : 0.9 * (W / H)) * TEXT_Z / text.tw : 0; }   // 文字板の横幅（最初の画面でほぼ画面幅になる大きさ）
   function startX() { return text ? (0.5 - text.oxF) * textU() : 0; }                              // 最初は文字全体が中央に来る位置にカメラを置く
   function camXAt(p) {
-    var hx = (isTall() ? 0.86 : 0.62) * smooth(0.6, 0.77, p) * (1 - smooth(0.87, 0.965, p));        // 家の前では家を画面の中央に置き、そのあと窓の正面へ戻る
+    var hx = (isTall() ? 0.56 : 0.62) * smooth(0.6, 0.77, p) * (1 - smooth(0.87, 0.965, p));        // 家の前では家を画面の中央に置き、そのあと窓の正面へ戻る
     return startX() * (1 - smooth(0.015, 0.25, p)) + hx;
   }
   function layoutTrees() {
@@ -815,7 +815,7 @@
   };
 
   window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; S.px = e.clientX / window.innerWidth * 2 - 1; S.py = e.clientY / window.innerHeight * 2 - 1; }, { passive: true });
+  window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; if (window.innerWidth < 768) { S.px = 0; S.py = 0; return; }   /* スマホ幅ではマウスで視点を揺らさない（文字と家を中央に保つ） */ S.px = e.clientX / window.innerWidth * 2 - 1; S.py = e.clientY / window.innerHeight * 2 - 1; }, { passive: true });
   resize();
   requestAnimationFrame(frame);
 })();
