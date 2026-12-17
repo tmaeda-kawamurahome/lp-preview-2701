@@ -670,8 +670,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .hero__gift { margin-top: 6px; padding: 3px 16px; }
   .hero__scroll { display: none; }
 }
-/* 電話は火曜休み、展示場は火曜も営業（取り違え防止） */
-.tel-note { font-size: 12px; opacity: .8; }
 /* フォームに入ったら、下の予約バーを引っこめる（確認ボタンと重なるため） */
 @media (max-width: 767px) {
   .js .sp-bar.is-form { transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
