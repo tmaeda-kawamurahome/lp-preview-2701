@@ -294,14 +294,14 @@ html:not(.js) .room :is(.room__text, .room__note) { position: static; transform:
 /* 光は壁の内側だけに出す（コートや部屋の形で切り取る。座標は間取り図 1130×960 上） */
 .is-live .lc__room { display: block; position: absolute; overflow: hidden; pointer-events: none; }
 .lc__room--ldk { left: 332px; top: 321px; width: 320px; height: 330px; }
-.lc__room--ent { left: 40px; top: 322px; width: 136px; height: 321px; }
+.lc__room--ent { left: 40px; top: 650px; width: 282px; height: 140px; }   /* 玄関の土間（コート①の光が届く側） */
 .lc__room--dining { left: 658px; top: 138px; width: 240px; height: 215px; }
 .lc__ray--east { left: 0; top: 0; width: 240px; height: 178px; transform-origin: 0 50%; transform: skewY(8deg) scaleX(calc(.35 + var(--sun) * .65)); background: linear-gradient(90deg, rgba(255, 222, 150, 0), rgba(255, 222, 150, .7) 18%, rgba(255, 222, 150, .45) 50%, rgba(255, 222, 150, 0)); }
-.lc__pool--ent { clip-path: inset(32px 28px 65px 20px); left: 20px; top: 620px; width: 330px; height: 240px; background: radial-gradient(closest-side, rgba(255, 244, 214, .95), rgba(255, 226, 160, .55) 60%, rgba(255, 226, 160, 0)); }
+.lc__pool--ent { clip-path: inset(22px 34px 22px 30px); left: 10px; top: 300px; width: 200px; height: 365px; background: radial-gradient(closest-side, rgba(255, 244, 214, .95), rgba(255, 226, 160, .55) 60%, rgba(255, 226, 160, 0)); }
 .lc__pool--court { clip-path: inset(25px 18px 28px 20px); left: 310px; top: 40px; width: 360px; height: 300px; background: radial-gradient(closest-side, rgba(255, 244, 214, .95), rgba(255, 226, 160, .55) 60%, rgba(255, 226, 160, 0)); }
 .lc__pool--void { left: 330px; top: 420px; width: 330px; height: 330px; background: radial-gradient(closest-side, rgba(255, 236, 190, .6), rgba(255, 226, 160, 0)); }
 .lc__ray--court { left: 0; top: -3px; width: 318px; height: 330px; transform-origin: 50% 0; transform: skewX(-10deg) scaleY(calc(.35 + var(--sun) * .65)); background: linear-gradient(rgba(255, 222, 150, 0), rgba(255, 222, 150, .8) 16%, rgba(255, 222, 150, .55) 45%, rgba(255, 222, 150, 0)); }
-.lc__ray--ent { left: 0; top: 0; width: 136px; height: 321px; transform-origin: 50% 100%; transform: skewX(-4deg) scaleY(calc(.3 + var(--sun) * .7)); background: linear-gradient(0deg, rgba(255, 222, 150, 0) 6%, rgba(255, 222, 150, .8) 26%, rgba(255, 222, 150, .5) 55%, rgba(255, 222, 150, 0)); }
+.lc__ray--ent { left: -30px; top: -3px; width: 342px; height: 146px; transform-origin: 50% 0; transform: skewX(-10deg) scaleY(calc(.35 + var(--sun) * .65)); background: linear-gradient(rgba(255, 222, 150, 0), rgba(255, 222, 150, .8) 16%, rgba(255, 222, 150, .55) 45%, rgba(255, 222, 150, 0)); }   /* ③（LDK）の光と同じ入り方 */
 .is-live .lc__w { display: block; position: absolute; height: 66px; transform-origin: 0 0; background: linear-gradient(#f7f3ee, #d9d0c8); box-shadow: inset 0 0 0 1px rgba(70, 60, 55, .35); backface-visibility: visible; }
 .lc__w--v { background: linear-gradient(#e9e2da, #c7bcb2) !important; }
 .lc__w--ext { background: linear-gradient(#6f6a6c, #4c484b) !important; }
