@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>カワムラホーム hit久留米住宅展示場 グランドオープン｜来場予約</title>
+<meta name="description" content="北海道・旭川で創業100年以上のカワムラホームが、hit久留米住宅展示場にモデルハウスを初オープン。2027年1月16日(土)グランドオープン。WEB事前来場予約で最大2万円分の電子ギフトをプレゼント。">
+<meta property="og:title" content="カワムラホーム hit久留米住宅展示場 グランドオープン">
+<meta property="og:description" content="北の老舗が培った住まい、福岡へ。2027年1月16日(土)グランドオープン。WEB事前来場予約で最大2万円分の電子ギフト。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="theme-color" content="#e9eff6">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&text=GRANDOPEN&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=69">
+</head>
+<body>
+
+<canvas id="forest" class="forest" aria-hidden="true"></canvas>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo.png?v=2" alt="" width="780" height="130">
+  <p class="loader__temp"><span>北海道 旭川</span><b>−20</b>℃</p>
+  <p class="loader__bar"><i></i></p>
+</div>
+
+<header class="site-header" id="top">
+  <a class="site-header__logo" href="#top"><img src="assets/logo.png?v=2" alt="Kawamura Home カワムラホーム" width="780" height="130"></a>
+  <nav class="site-header__nav" aria-label="ページ内">
+    <a href="#model">モデルハウス</a>
+    <a href="#event">イベント</a>
+    <a href="#access">アクセス</a>
+  </nav>
+  <a class="btn btn--primary btn--sm" href="#reserve" data-magnet>来場予約</a>
+</header>
+
+
+<main>
+
+<!-- ============ 1. 森を歩く（ファーストビュー） ============ -->
+<section class="hero" id="hero" data-forest data-mood="0">
+  <div class="hero__stage">
+    <noscript><img class="hero__fallback" src="assets/hero.jpg" alt=""></noscript>
+    <div class="hero__veil"></div>
+
+    <div class="hero__phase hero__a" data-phase="0,0,0.1,0.17">
+      <p class="hero__eyebrow">北海道で108年鍛えた高性能を、最高40.4℃の久留米へ</p>
+      <h1 class="hero__copy"><span class="line"><span>寒暖差約60℃、</span></span><span class="line"><span>北海道 旭川で、100年。</span></span></h1>
+      <p class="hero__lead">北海道成長率<b>No.1</b>ビルダー</p>
+    </div>
+    <div class="hero__phase hero__a2" data-phase="0,0,0.08,0.14">
+      <p class="hero__what">モデルハウス グランドオープン</p>
+      <p class="hero__place">hit久留米展示場</p>
+      <p class="hero__date"><span>2027.</span><b>1.16</b><i class="dow dow--sat">土</i></p>
+      <a class="hero__gift" href="#reserve">WEB予約で<b>最大2万円分</b>の電子ギフト</a>
+      <a class="btn btn--primary hero__cta" href="#reserve" data-magnet><span class="btn__tag">WEB予約で最大2万円分の電子ギフト</span>来場を予約する</a>
+    </div>
+
+    <p class="hero__phase hero__line" data-phase="0.33,0.38,0.43,0.47">夏は30℃、<br class="sp-only">冬は氷点下20℃。</p>
+    <p class="hero__phase hero__line" data-phase="0.46,0.5,0.56,0.6">厳しい気候と向き合い、<br>住まいの快適さと価格を<br class="sp-only">追求してきました。</p>
+    <p class="hero__phase hero__line" data-phase="0.6,0.64,0.68,0.72">百余年の歴史が培った、<br>高断熱・高気密の家づくり。</p>
+
+    <div class="hero__phase hero__c" data-phase="0.73,0.79,0.88,0.92">
+      <p class="hero__c-copy">北の老舗が培った住まい、<br class="sp-only">福岡へ。</p>
+      <p class="hero__c-sub">−20℃の寒さを入れない家は、<br class="sp-only">40℃の暑さも入れない家です。</p>
+    </div>
+    <div class="hero__phase hero__c2" data-phase="0.75,0.81,0.88,0.92">
+      <a class="btn btn--primary btn--lg" href="#reserve" data-magnet><span class="btn__tag">WEB予約で最大2万円分の電子ギフト</span>この家を、体感しに行く</a>
+      <p class="hero__countdown" id="countdown" data-open="2027-01-16">2027年1月16日(土) オープン</p>
+    </div>
+
+    <canvas id="frost" class="hero__frost" aria-hidden="true"></canvas>
+    <div class="hero__warm" aria-hidden="true"></div>
+    <p class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
+    <p class="hero__note">※画像はモデルハウスのパースを基にしたイメージです</p>
+  </div>
+</section>
+
+<!-- ============ 2. 家の中へ（同じ部屋のまま、窓の外が 冬の朝 → 夏の昼 → 夜 と変わる） ============ -->
+<section class="inside" id="inside">
+  <div class="room" id="room">
+    <div class="room__scene" id="room-scene">
+      <picture class="room__pic room__pic--morning"><source media="(max-aspect-ratio: 4/5)" srcset="assets/room-morning-sp.webp?v=7" width="1200" height="1800"><img src="assets/room-morning.webp?v=7" alt="大きな窓の外に雪の森が広がる冬の朝。はだしの子どもが床に寝転んで、ミニカーで遊んでいる" width="1920" height="1280" loading="lazy" decoding="async"></picture>
+      <canvas class="room__snow" aria-hidden="true"></canvas>
+      <span class="room__sun" aria-hidden="true"></span>
+      <picture class="room__pic room__pic--noon room__pic--window"><source media="(max-aspect-ratio: 4/5)" srcset="assets/room-noon-window-sp.webp?v=7" width="606" height="540"><img src="assets/room-noon-window.webp?v=7" alt="" width="816" height="724" loading="lazy" decoding="async"></picture>
+      <picture class="room__pic room__pic--noon"><source media="(max-aspect-ratio: 4/5)" srcset="assets/room-noon-sp.webp?v=7" width="1200" height="1800"><img src="assets/room-noon.webp?v=7" alt="窓の外に夏の緑が茂る昼のリビングと、窓辺に並んで座る親子" width="1920" height="1280" loading="lazy" decoding="async"></picture>
+      <picture class="room__pic room__pic--night room__pic--window"><source media="(max-aspect-ratio: 4/5)" srcset="assets/room-night-window-sp.webp?v=7" width="606" height="540"><img src="assets/room-night-window.webp?v=7" alt="" width="816" height="724" loading="lazy" decoding="async"></picture>
+      <picture class="room__pic room__pic--night"><source media="(max-aspect-ratio: 4/5)" srcset="assets/room-night-sp.webp?v=7" width="1200" height="1800"><img src="assets/room-night.webp?v=7" alt="間接照明を灯した静かな夜。ソファに並んだ夫婦が、ひとつのスマートフォンをのぞき込んでいる" width="1920" height="1280" loading="lazy" decoding="async"></picture>
+      <canvas class="room__steam" aria-hidden="true"></canvas>
+    </div>
+    <div class="room__shade" aria-hidden="true"></div>
+    <div class="room__text room__day">
+      <p class="eyebrow">Concept</p>
+      <div class="room__temps">
+        <p class="room__temp" data-room="winter"><b>−20℃</b><span>外は、旭川の<br>冬の朝。</span></p>
+        <p class="room__temp" data-room="summer"><b>40.4℃<sup>※</sup></b><span>外は、久留米の<br>暑い昼。</span></p>
+      </div>
+      <h2 class="heading room__heading"><span data-room="line1">福岡の家で大事なのは、</span><br><span data-room="line2">冬より、<br>夏をラクにする性能。</span></h2>
+    </div>
+    <div class="room__text room__night" data-room="night">
+      <p class="room__heading room__close">涼しさにも、<br>電気代にも効く。</p>
+      <p class="room__body"><span>高い断熱・気密を、</span><span>久留米の夏と梅雨に合わせて</span><span>作り直しました。</span><br><span>建てるのも、直すのも、</span><span>久留米の人間です。</span></p>
+      <ul class="tags"><li>暑さ</li><li>湿気</li><li>台風</li><li>シロアリ</li><li>地震</li></ul>
+    </div>
+    <p class="room__clock" aria-hidden="true"><span>朝</span><i></i><span>昼</span><i></i><span>夜</span></p>
+    <p class="room__note"><span>※画像は当社の別のモデルハウスの写真をもとにしたイメージです。</span><span>※40.4℃は久留米の観測史上最高気温（2026年8月3日、気象庁）。</span></p>
+  </div>
+</section>
+
+<!-- ============ 3. モデルハウス ============ -->
+<section class="model paper" id="model">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Model House</p>
+    <h2 class="heading heading--center" data-reveal>本物の北海道基準を体感<br><span class="heading__accent">全館空調 × W断熱</span></h2>
+    <!-- 鉛筆で家が描かれていき、色がついて完成する -->
+    <div class="sketch" id="sketch">
+      <figure class="model__house sketch__stage">
+        <img class="sketch__photo" src="assets/house.webp" alt="hit久留米住宅展示場 カワムラホーム モデルハウス外観（イメージ）" width="1500" height="1007" loading="lazy">
+        <span class="model__glow" aria-hidden="true"></span>
+        <svg class="sketch__svg" viewBox="0 0 950 638" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <mask id="skLines" maskUnits="userSpaceOnUse" x="0" y="0" width="950" height="638"><g class="sketch__strokes" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M70,466 L720,466"/>
+              <path d="M97,468 L97,275 L428,275"/>
+              <path d="M182,275 L182,105 L438,105 L445,186"/>
+              <path d="M146,272 L146,114 L182,108"/>
+              <path d="M164,120 L164,268" stroke-width="34"/>
+              <path d="M445,148 L614,148"/>
+              <path d="M614,186 L614,148 L625,125 L810,125 L848,95 L852,182"/>
+              <path d="M812,128 L812,184"/>
+              <path d="M425,318 L425,185 L860,185 L876,180 L876,490 L858,478 L858,188"/>
+              <path d="M285,447 L285,315 L425,315 L425,447 L285,447"/>
+              <path d="M300,335 L410,335 L300,365 L410,365 L300,395 L410,395 L300,425 L410,425" stroke-width="36"/>
+              <path d="M708,466 L708,322 L858,322"/>
+              <path d="M722,340 L722,460 L750,460 L750,340 L780,340 L780,460 L815,470 L840,340 L840,470" stroke-width="30"/>
+              <path d="M712,462 L822,462 L826,482 L870,490"/>
+              <path d="M135,490 C128,420 150,360 132,305 C120,360 160,420 150,480" stroke-width="56"/>
+              <path d="M232,495 C226,420 245,350 230,290 C215,350 255,430 240,490" stroke-width="56"/>
+              <path d="M482,490 C474,420 495,360 480,300 C465,360 505,430 492,488" stroke-width="56"/>
+              <path d="M580,496 C570,400 600,300 582,222 C545,300 625,330 560,360 C610,400 600,440 590,494" stroke-width="64"/>
+              <path d="M72,486 L390,486 M408,488 L722,490" stroke-width="40"/>
+            </g></mask>
+            <mask id="skTone" maskUnits="userSpaceOnUse" x="0" y="0" width="950" height="638"><path class="sketch__hatch" fill="none" stroke="#fff" stroke-width="78" stroke-linecap="round" stroke-linejoin="round" d=""/></mask>
+          </defs>
+          <image class="sketch__tone" href="assets/sketch-tone.webp?v=2" width="950" height="638" preserveAspectRatio="none" mask="url(#skTone)"/>
+          <image class="sketch__lines" href="assets/sketch-lines.webp?v=2" width="950" height="638" preserveAspectRatio="none" mask="url(#skLines)"/>
+        </svg>
+      </figure>
+      <div class="sketch__ui">
+        <ul class="sketch__why" data-reveal>
+          <li><strong>全館空調</strong>部屋ごとではなく、家じゅうを同じ温度に。</li>
+          <li><strong>W断熱</strong>外の暑さ・寒さを、壁で止める。</li>
+        </ul>
+        <button type="button" class="sketch__again" hidden>もう一度描く</button>
+      </div>
+    </div>
+    <dl class="spec" data-reveal>
+      <div class="spec__item"><dt>熱の逃げにくさ（UA値）</dt><dd><strong data-count="0.25" data-dec="2">0.25</strong><span>標準</span></dd></div>
+      <div class="spec__item"><dt>断熱等性能等級</dt><dd><strong data-count="6">6</strong><span>等級</span></dd></div>
+      <div class="spec__item"><dt>HEAT20</dt><dd><strong>G2</strong><span>水準</span></dd></div>
+    </dl>
+
+    <div class="plan">
+      <div class="plan__text">
+        <h3 class="subheading" data-reveal>光と開放感を楽しむ、<br>2つのライトコートがある家</h3>
+        <div data-reveal>
+          <p>住まいの入り口と中心に設けた、2つのライトコート。玄関と中庭から自然の光を取り込むことで、住まい全体に明るさと開放感をもたらします。</p>
+          <p>外からの視線を気にせず、プライバシーを守りながら、光に包まれる心地よい暮らしを実現します。</p>
+        </div>
+        <ul class="plan__rooms" data-reveal>
+          <li><span>LDK</span>26.2帖</li><li><span>オフィス</span>8.6帖</li><li><span>主寝室</span>7.3帖</li><li><span>洋室</span>4.9帖</li><li><span>ヌック</span>1.6帖</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 図面が立ち上がり、2つのライトコートから光が入り、部屋の写真が広がる -->
+  <div class="lc" id="lc">
+    <div class="lc__stick">
+      <p class="lc__say" aria-hidden="true"><span>これは、モデルハウス1階の間取り図。</span><span>壁を立ち上げてみると――</span><span>2つのライトコートから、<br class="sp">光が家の奥まで届きます。</span></p>
+      <div class="lc__stage" aria-hidden="true">
+        <div class="lc__plan" id="lcPlan">
+          <img src="assets/floorplan-1f.webp?v=1" alt="" width="1130" height="960" loading="lazy">
+          <span class="lc__dim"></span>
+          <span class="lc__pool lc__pool--ent"></span><span class="lc__pool lc__pool--court"></span><span class="lc__pool lc__pool--void"></span>
+          <span class="lc__room lc__room--ent"><span class="lc__ray lc__ray--ent"></span></span><span class="lc__room lc__room--ldk"><span class="lc__ray lc__ray--court"></span></span><span class="lc__room lc__room--dining"><span class="lc__ray lc__ray--east"></span></span>
+          <button class="lc__spot lc__spot--ent" type="button" tabindex="-1"><b>1</b></button>
+          <button class="lc__spot lc__spot--court" type="button" tabindex="-1"><b>2</b></button>
+          <button class="lc__spot lc__spot--ldk" type="button" tabindex="-1"><b>3</b></button>
+        </div>
+      </div>
+      <div class="lc__slides">
+        <figure class="lc__slide">
+          <img src="assets/lc-ent.webp?v=4" alt="玄関ホール。板張りの天井と石目の壁、タイルの土間の正面に四角い窓があり、その先にコートの緑が見える" width="1536" height="1024" loading="lazy">
+          <figcaption><span class="lc__no">Light Court 1</span><strong>玄関のライトコート</strong><em>扉を開けると、正面の窓にコートの緑。</em></figcaption>
+        </figure>
+        <figure class="lc__slide">
+          <img src="assets/lc-court.webp?v=4" alt="リビングから見たライトコート。黒い枠の大きなガラスの向こうに、石目の壁に囲まれた庭と株立ちの木があり、上は吹き抜けになっている" width="1536" height="1024" loading="lazy">
+          <figcaption><span class="lc__no">Light Court 2</span><strong>リビングのライトコート</strong><em>通りからの視線は塀でさえぎり、<br class="sp">カーテンを開けたまま暮らせる。</em></figcaption>
+        </figure>
+        <figure class="lc__slide">
+          <img src="assets/lc-ldk.webp?v=4" alt="吹き抜けのリビング。右手にライトコートの大きなガラス、正面に壁掛けのテレビ、左手に鉄骨の階段と、もう1つのコートが見える" width="1536" height="1024" loading="lazy">
+          <figcaption><span class="lc__no">LDK 26.2帖</span><strong>吹き抜けのリビング</strong><em>吹き抜けの大きな窓と2つのコートから、<br class="sp">光が家の真ん中まで届く。</em></figcaption>
+        </figure>
+      </div>
+      <p class="lc__note">※画像は設計時の3Dパースをもとにしたイメージです。実際の建物とは異なる場合があります。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <figure class="plan__figure" data-reveal="rise">
+      <div class="plan__scroll">
+        <div class="plan__canvas">
+          <img src="assets/floorplan-full.webp?v=1" alt="モデルハウスの間取り図。1階はLDK26.2帖と2つのライトコート、2階はオフィス・主寝室・洋室・ヌック" width="2200" height="862" loading="lazy">
+        </div>
+      </div>
+      <figcaption><span class="plan__tip">1F / 2F Plan</span>※画像はイメージです。</figcaption>
+    </figure>
+    <ul class="plan__points" data-reveal>
+      <li><strong>視線を気にしない</strong>通り側の正面に塀を立ち上げ、リビングのコートのプライバシーを守ります。</li>
+      <li><strong>子育てにやさしい</strong>ダイニングキッチンの脇にキッズスペース。料理をしながら目が届きます。</li>
+      <li><strong>家事がまわる裏動線</strong>玄関→洗面コーナー→ファミリークローゼット→ランドリー→キッチン・脱衣室・浴室が、ひと続き。</li>
+      <li><strong>2階からもコートを眺める</strong>2階はリビングの吹き抜けを囲むように各部屋を配置。どの階からも2つのコートが見えます。</li>
+    </ul>
+    <div class="cta-mid" data-reveal>
+      <p>この広さと光は、<br class="sp-only">現地でこそ伝わります。</p>
+      <a class="btn btn--primary btn--lg" href="#reserve" data-magnet><span class="btn__tag">WEB予約で最大2万円分の電子ギフト</span>このモデルハウスを見に行く</a>
+    </div>
+  </div>
+  <div class="tracks" data-tracks="14" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 4. 4つの理由 ============ -->
+<section class="reasons paper">
+  <div class="container reasons__grid">
+    <div class="reasons__head">
+      <p class="eyebrow" data-reveal>Reasons</p>
+      <h2 class="heading" data-reveal><span class="reasons__lead"><span class="heading__num">22</span>時間に、<span class="heading__num">1</span>家族。</span>カワムラホームが<br>選ばれつづける<br>4つの理由</h2>
+      <p class="reasons__note" data-reveal>※2026年度契約数400棟を、365日・24時間で換算（約21.9時間に1棟）。</p>
+    </div>
+    <ol class="reasons__list">
+      <li class="reason"><span class="reason__no">01</span><h3>北海道で培った、<br>高断熱・高気密の家</h3><p>寒暖差60度といわれる北海道・旭川で磨いてきた、高い断熱・気密性能。外気の影響を受けにくく、夏も冬も快適に過ごせる住まいを実現します。</p></li>
+      <li class="reason"><span class="reason__no">02</span><h3>高性能を、<br>手の届きやすい価格で</h3><p>メーカーとの直接取引や自社プレカット工場など、家づくりの仕組みを効率化。品質や性能を大切にしながら、余分なコストを抑えています。</p></li>
+      <li class="reason"><span class="reason__no">03</span><h3>暮らしに合わせて<br>選べる住まい</h3><p>豊富な間取りから選べる規格住宅から、こだわりを形にする自由設計まで。家族のライフスタイルや希望に合わせた住まいづくりが可能です。</p></li>
+      <li class="reason"><span class="reason__no">04</span><h3>最長60年の長期保証で、<br>建てた後も安心</h3><p>住まいを建てて終わりではなく、その先の暮らしまでサポート。最長60年の長期保証で、家族の大切な住まいを長く見守ります。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 4.5 価格の目安（金額は福岡店LPと同じ） ============ -->
+<section class="price paper" id="price">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Price</p>
+    <h2 class="heading heading--center" data-reveal>気になるのは、<br class="sp-only">結局いくらか。</h2>
+    <div class="price__body" data-reveal>
+      <div class="price__plan">
+        <h3><span>リム</span>Lim</h3>
+        <p class="price__yen"><span>30坪</span><strong>2,500</strong><span>万円台〜</span></p>
+        <p class="price__spec"><span>デザイン・設備・全館空調が</span><span>すべて標準。</span></p>
+      </div>
+      <div class="price__why">
+        <p class="price__lead"><span>圧倒的な</span><span>コストパフォーマンスには、</span><br><span>理由があります。</span></p>
+        <dl>
+          <div><dt>部材のプレカットを、自社で。</dt><dd><span>柱や梁などの部材を、</span><span>自社のプレカット工場で</span><span>加工しています。</span></dd></div>
+          <div><dt>取引先との、長い歴史。</dt><dd><span>長年かけて築いた信頼関係が、</span><span>この価格を支えています。</span></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="price__note" data-reveal><span>※30坪の場合の建物価格の目安です。</span><span>ご来場の際に、土地・諸費用まで含めた総額をわかりやすくお伝えします。</span></p>
+    <div class="cta-mid cta-mid--plain" data-reveal>
+      <a class="btn btn--primary btn--lg" href="#reserve" data-magnet>わが家の総額を、相談する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 予約特典 ============ -->
+<section class="benefit paper" id="benefit">
+  <div class="container benefit__inner">
+    <div class="ticket" id="ticket" data-reveal="rise">
+      <div class="ticket__main">
+        <p class="ticket__top">事前来場予約で</p>
+        <p class="ticket__amount">最大<strong>2</strong>万円分</p>
+        <p class="ticket__name">電子ギフトプレゼント</p>
+      </div>
+      <div class="ticket__stub"><span>GRAND OPEN</span><b>2027.1.16</b><span>hit久留米展示場</span></div>
+      <span class="ticket__shine" aria-hidden="true"></span>
+    </div>
+    <div class="benefit__body">
+      <h2 class="subheading" data-reveal>WEBから予約して来場すると、<br>電子ギフトをお渡しします。</h2>
+      <ol class="benefit__steps" data-reveal>
+        <li><b><em>1</em>万円分</b><span>WEB予約のうえご来場</span></li>
+        <li class="benefit__plus" aria-hidden="true">＋</li>
+        <li><b><em>1</em>万円分</b><span>会場で建築のご相談</span></li>
+      </ol>
+      <p class="benefit__note" data-reveal>※初来場で、住宅のご購入を検討されている方が対象です。<br>※ギフトは、ご来場の当日にお渡しします。</p>
+      <a class="btn btn--primary btn--lg" href="#reserve" data-magnet data-reveal>予約して、ギフトを受け取る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. オープンイベント（夕暮れの森） ============ -->
+<section class="event" id="event" data-forest data-mood="1.15">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow eyebrow--light" data-reveal>Grand Open Event</p>
+    <h2 class="event__title" data-reveal>カワムラホームフェス</h2>
+    <p class="event__period" data-reveal>2027年<b>1</b>月<b>16</b>日<i class="dow dow--sat">土</i>〜<b>1</b>月<b>31</b>日<i class="dow dow--sun">日</i></p>
+    <ul class="event__chips" data-reveal><li>ご来場無料</li><li>駐車場完備</li><li>ご家族で楽しめます</li></ul>
+
+    <h3 class="event__label" data-reveal><span>週末開催</span>来場者特典・家族で楽しむイベント</h3>
+    <ul class="cards cards--5">
+      <li class="card" data-tilt data-reveal="rise"><img src="assets/ev-soup.jpg" alt="" width="642" height="428" loading="lazy"><p class="card__tag">北海道産</p><h4>じゃがいも・<wbr>たまねぎスープ</h4><p>寒い中ご来場いただいたお客様へ。濃厚なスープで温かいおもてなし。</p></li>
+      <li class="card" data-tilt data-reveal="rise"><img src="assets/ev-potato.jpg" alt="" width="720" height="481" loading="lazy"><p class="card__tag">北海道産</p><h4>じゃがいも詰め放題</h4><p>大人気の鉄板企画！どれだけ入るかはあなた次第。家族みんなで楽しめます。</p></li>
+      <li class="card" data-tilt data-reveal="rise"><img src="assets/ev-robo.jpg" alt="" width="720" height="480" loading="lazy"><p class="card__tag">AI間取り診断</p><h4>マイホームロボ</h4><p>15問の簡単なアンケートに回答すると、お客様に最適な間取りプランをAIが作成！</p></li>
+      <li class="card" data-tilt data-reveal="rise"><img src="assets/ev-gacha.jpg" alt="" width="646" height="431" loading="lazy"><p class="card__tag">年始運試し</p><h4>ハズレなしガチャポン</h4><p>何が出るかは回してからのお楽しみ！新年のワクワクを楽しもう。</p></li>
+      <li class="card" data-tilt data-reveal="rise"><img src="assets/ev-fishing.jpg" alt="" width="720" height="480" loading="lazy"><p class="card__tag">タイムアタック</p><h4>魚釣りゲーム</h4><p>制限時間30秒（未就学児40秒）以内に、何匹のお魚が釣れるか挑戦しよう！</p></li>
+    </ul>
+
+    <h3 class="event__label" data-reveal><span>日替イベント</span>お目当ての日はいつ？</h3>
+    <ul class="cards cards--4">
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/16</b><i class="dow dow--sat">土</i></p><div class="card__img card__img--product"><img src="assets/dryer.webp" alt="" width="119" height="151" loading="lazy"></div><h4>パナソニック家電抽選会</h4><p>3万円クラスの人気ヘアドライヤーが当たる抽選会！</p></li>
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/17</b><i class="dow dow--sun">日</i></p><img src="assets/ev-fp.jpg" alt="" width="551" height="368" loading="lazy"><h4>FP相談会</h4><p>ローンや教育費の不安を解消しましょう！</p></li>
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/30</b><i class="dow dow--sat">土</i></p><img src="assets/ev-squeeze.jpg" alt="" width="557" height="313" loading="lazy"><h4>スクイーズづくり体験</h4><p>ぷにぷに触感に癒やされる手作り体験♪</p></li>
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/31</b><i class="dow dow--sun">日</i></p><img src="assets/ev-yoga.jpg" alt="" width="531" height="354" loading="lazy"><h4>坂上ヨガ教室</h4><p>ヨガ体験を親子で一緒に楽しみましょう！</p></li>
+    </ul>
+    <div class="event__foot" data-reveal>
+      <p class="event__more">このほか、漆喰教室・土地探し相談会も開催します。</p>
+      <p class="event__note">※写真はイメージです。　※来場特典はなくなり次第終了となります。あらかじめご了承ください。</p>
+    </div>
+
+    <div class="consult">
+      <h2 class="consult__title" data-reveal>住まいづくりを、<br class="sp-only">1日でまるごと相談</h2>
+      <ul class="consult__list">
+        <li data-reveal="rise"><span class="consult__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h4m4 0h4M16 29h4m4 0h4M16 36h4m4 0h8"/></svg></span><h3>資金計画</h3><p>住宅ローンや月々の支払い、教育費とのバランスまで。</p></li>
+        <li data-reveal="rise"><span class="consult__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 42s13-11.5 13-22a13 13 0 1 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="20" r="5"/></svg></span><h3>土地探し</h3><p>ご希望のエリアや暮らし方に合う土地を一緒に探します。</p></li>
+        <li data-reveal="rise"><span class="consult__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 8h36v32H6zM6 22h16M22 8v20M30 40V26h12M22 34v6"/></svg></span><h3>プラン相談</h3><p>規格住宅から自由設計まで、ご家族に合う間取りをご提案。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. アクセス ============ -->
+<section class="access paper" id="access">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Access</p>
+    <h2 class="heading heading--center" data-reveal>アクセス・会場情報</h2>
+    <div class="access__grid">
+      <div class="access__info" data-reveal>
+        <h3 class="access__name">カワムラホーム<br>hit久留米住宅展示場</h3>
+        <dl class="access__dl">
+          <div><dt>住所</dt><dd>〒830-0021<br>福岡県久留米市篠山町397-6<br>（「久留米大学病院」そば）</dd></div>
+          <div><dt>展示場</dt><dd>営業時間 10:00〜18:00<br>定休日 毎週水曜日（祝日の場合は翌日）</dd></div>
+          <div><dt>駐車場</dt><dd>完備（先着順）<br>お車でのご来場も歓迎です。</dd></div>
+          <div><dt>お問い合わせ</dt><dd><a class="access__tel" href="tel:0942483955">0942-48-3955</a><br>受付 9:30〜17:30（火・水曜定休）</dd></div>
+        </dl>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%83%E3%83%88%E4%B9%85%E7%95%99%E7%B1%B3%E4%BD%8F%E5%AE%85%E5%B1%95%E7%A4%BA%E5%A0%B4" target="_blank" rel="noopener">Googleマップで開く</a>
+      </div>
+      <div class="access__map" data-reveal="rise">
+        <iframe title="hit久留米住宅展示場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E7%AF%A0%E5%B1%B1%E7%94%BA397-6&z=16&output=embed"></iframe>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h2 class="subheading" data-reveal>よくある質問</h2>
+      <details class="faq__item" open><summary>電子ギフトはどうすればもらえますか？</summary><p>WEB予約のうえご来場で1万円分、会場で建築のご相談をいただくとさらに1万円分、あわせて最大2万円分をプレゼントします。初来場で、住宅のご購入を検討されている方が対象です。</p></details>
+      <details class="faq__item"><summary>予約をしなくても見学できますか？</summary><p>はい。オープンイベント期間中（1月16日〜1月31日）は、ご予約なしでもご来場いただけます。電子ギフトの特典は、WEBから事前に来場予約をされた方が対象です。</p></details>
+      <details class="faq__item"><summary>子どもを連れて行っても大丈夫ですか？</summary><p>もちろんです。魚釣りゲームやガチャポン、スクイーズづくり体験など、お子さまと一緒に楽しめるイベントをご用意しています。</p></details>
+      <details class="faq__item"><summary>土地が決まっていなくても相談できますか？</summary><p>ご相談いただけます。資金計画・土地探し・プラン相談を、1日でまとめてお話しできます。</p></details>
+      <details class="faq__item"><summary>駐車場はありますか？</summary><p>展示場に駐車場を完備しています。先着順となりますので、あらかじめご了承ください。</p></details>
+    </div>
+  </div>
+  <div class="tracks tracks--right" data-tracks="12" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 9. 来場予約（森のひらけた場所） ============ -->
+<section class="reserve" id="reserve" data-forest data-mood="0.12">
+  <div class="container container--narrow">
+    <p class="eyebrow" data-reveal>Reservation</p>
+    <h2 class="heading heading--center" data-reveal>来場予約フォーム</h2>
+    <ul class="reserve__perks" data-reveal>
+      <li class="is-gift">WEB予約で<b>最大2万円分</b>の電子ギフト</li>
+      <li>ご来場無料</li>
+      <li>見学だけでも歓迎です</li>
+    </ul>
+    <p class="lead" data-reveal>1分ほどで入力できます。ご予約後、担当者より確認のご連絡を差し上げます。</p>
+
+    <div class="reserve__card" data-reveal="rise">
+      <button type="button" class="squirrel squirrel--bird" aria-label="シマエナガ"><img src="assets/shimaenaga.webp" alt="" width="520" height="364" loading="lazy"></button>
+      <ol class="steps" aria-label="予約の進み具合">
+        <li class="is-current" data-step="1"><span>1</span>入力</li>
+        <li data-step="2"><span>2</span>確認</li>
+        <li data-step="3"><span>3</span>完了</li>
+      </ol>
+
+      <form class="form" id="reserve-form" novalidate>
+        <div class="form__input" id="form-input">
+          <div class="field">
+            <label for="f-name">お名前<span class="req">必須</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="例）山田 太郎" required>
+            <p class="field__error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="例）sample@example.com" required>
+            <p class="field__error" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">電話番号<span class="req">必須</span></label>
+            <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="例）09012345678" required>
+            <p class="field__error" id="e-tel"></p>
+          </div>
+          <div class="field">
+            <span class="field__label" id="l-date">来場希望日時<span class="req">必須</span></span>
+            <div class="field__row" role="group" aria-labelledby="l-date">
+              <select id="f-date" name="date" required aria-label="来場希望日"><option value="">日付を選択</option></select>
+              <select id="f-time" name="time" required aria-label="来場希望時間"><option value="">時間を選択</option></select>
+            </div>
+            <p class="field__hint">1月16日(土)以降の日付をお選びいただけます。水曜日は展示場の定休日です。<br><span>ご予約後の日時変更もできます。ご夫婦の予定が決まる前でも大丈夫です。</span></p>
+            <p class="field__error" id="e-date"></p>
+          </div>
+          <details class="form__more">
+            <summary>人数やご相談内容も伝える<span class="opt">任意</span></summary>
+          <div class="field">
+            <span class="field__label" id="l-party">ご来場人数<span class="opt">任意</span></span>
+            <div class="field__row" role="group" aria-labelledby="l-party">
+              <label class="inline" for="f-adults">大人<select id="f-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5以上</option></select>名</label>
+              <label class="inline" for="f-kids">お子さま<select id="f-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4以上</option></select>名</label>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>土地の有無<span class="opt">任意</span></legend>
+            <div class="choices">
+              <label><input type="radio" name="land" value="土地あり" id="f-land-1"><span>土地あり</span></label>
+              <label><input type="radio" name="land" value="土地なし" id="f-land-2"><span>土地なし</span></label>
+              <label><input type="radio" name="land" value="検討中" id="f-land-3"><span>検討中</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>相談したいこと<span class="opt">任意・複数選択可</span></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="topics" value="モデルハウス見学" id="f-topic-1"><span>モデルハウス見学</span></label>
+              <label><input type="checkbox" name="topics" value="資金計画" id="f-topic-2"><span>資金計画</span></label>
+              <label><input type="checkbox" name="topics" value="土地探し" id="f-topic-3"><span>土地探し</span></label>
+              <label><input type="checkbox" name="topics" value="プラン相談" id="f-topic-4"><span>プラン相談</span></label>
+              <label><input type="checkbox" name="topics" value="性能・仕様について" id="f-topic-5"><span>性能・仕様について</span></label>
+              <label><input type="checkbox" name="topics" value="イベント参加" id="f-topic-6"><span>イベント参加</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-message">その他ご要望<span class="opt">任意</span></label>
+            <textarea id="f-message" name="message" rows="4" placeholder="ご質問やご要望があればご記入ください"></textarea>
+          </div>
+          </details>
+          <div class="field field--hp" aria-hidden="true">
+            <label for="f-website">このフィールドは入力しないでください</label>
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field--agree">
+            <label class="agree" for="f-agree"><input type="checkbox" id="f-agree" name="agree" required>
+              <span><a href="#" id="privacy-link" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する<span class="req">必須</span></span></label>
+            <p class="field__error" id="e-agree"></p>
+          </div>
+          <button type="button" class="btn btn--primary btn--lg btn--block" id="to-confirm">入力内容を確認する</button>
+        </div>
+
+        <div class="form__confirm" id="form-confirm" hidden>
+          <h3 class="subheading" tabindex="-1" id="confirm-heading">入力内容をご確認ください</h3>
+          <dl class="confirm" id="confirm-list"></dl>
+          <p class="form__status" id="form-status" role="alert"></p>
+          <div class="form__actions">
+            <button type="button" class="btn btn--ghost" id="back-input">修正する</button>
+            <button type="submit" class="btn btn--primary btn--lg" id="submit-btn">この内容で予約する</button>
+          </div>
+        </div>
+
+        <div class="form__done" id="form-done" hidden>
+          <h3 class="subheading" tabindex="-1" id="done-heading">ご予約を受け付けました</h3>
+          <p>ありがとうございます。担当者より、ご入力いただいた連絡先へ確認のご連絡を差し上げます。</p>
+          <p>当日お会いできることを、スタッフ一同楽しみにしております。</p>
+        </div>
+      </form>
+    </div>
+
+    <p class="reserve__tel">お電話でのご予約・お問い合わせ<a href="tel:0942483955">0942-48-3955</a><span>受付 9:30〜17:30（火・水曜定休）</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <img class="site-footer__logo" src="assets/logo-white.png" alt="Kawamura Home カワムラホーム" width="776" height="134" loading="lazy">
+    <div class="site-footer__cols">
+      <div><p class="site-footer__name">カワムラホーム hit久留米住宅展示場</p><p>〒830-0021 久留米市篠山町397-6「久留米大学病院」そば</p></div>
+      <div><p class="site-footer__name">カワムラホーム 福岡久留米店</p><p>〒839-0863 福岡県久留米市国分町817-1<br>TEL 0942-48-3955　受付 9:30〜17:30（火・水曜定休）</p></div>
+    </div>
+    <p class="site-footer__license">特定建設業許可：国土交通大臣許可（特-7）第29785号　一級建築士事務所：知事（上）第127号　宅地建物取引業：国土交通大臣(1)第11077号</p>
+    <p class="site-footer__copy">&copy; Kawamura Home</p>
+  </div>
+</footer>
+
+<div class="sp-bar">
+  <a class="sp-bar__tel" href="tel:0942483955">電話する</a>
+  <a class="sp-bar__reserve" href="#reserve"><small>最大2万円分の電子ギフト</small>来場予約する</a>
+</div>
+
+<script src="js/sculpture.js?v=69"></script>
+<script src="js/ground.js?v=69"></script>
+<script src="js/forest.js?v=69"></script>
+<script src="js/main.js?v=69"></script>
+</body>
+</html>
