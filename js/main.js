@@ -549,3 +549,13 @@
   window.addEventListener('scroll', arm, { passive: true });
   if (again) again.addEventListener('click', play);
 })();
+
+/* スマホの予約バー：フォームが画面の半分まで来たら引っこめ、上へ戻ったら出す */
+(function () {
+  var bar = document.querySelector('.sp-bar'), sec = document.getElementById('reserve');
+  if (!bar || !sec || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    var e = es[es.length - 1];
+    bar.classList.toggle('is-form', e.isIntersecting || e.boundingClientRect.top < 0);
+  }, { rootMargin: '0px 0px -50% 0px' }).observe(sec);
+})();

@@ -670,6 +670,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .hero__gift { margin-top: 6px; padding: 3px 16px; }
   .hero__scroll { display: none; }
 }
+/* 電話は火曜休み、展示場は火曜も営業（取り違え防止） */
+.tel-note { font-size: 12px; opacity: .8; }
+/* フォームに入ったら、下の予約バーを引っこめる（確認ボタンと重なるため） */
+@media (max-width: 767px) {
+  .js .sp-bar.is-form { transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
+}
+/* スマホの日替イベント：1列の横並びカード（左に写真、右に日付・名前・説明） */
+@media (max-width: 559px) {
+  .cards--4 { grid-template-columns: 1fr; gap: 12px; }
+  .card--day { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto auto 1fr; padding-bottom: 0; min-height: 148px; }
+  .card--day > img, .card--day > .card__img { grid-column: 1; grid-row: 1 / -1; height: 100%; min-height: 0; aspect-ratio: auto; }
+  .card--day > .card__img img { height: 104px; }
+  .card--day .card__date { grid-column: 2; grid-row: 1; padding: 7px 14px; }
+  .card--day .card__date b { font-size: 28px; }
+  .card--day h4 { grid-column: 2; grid-row: 2; margin: 12px 14px 4px; font-size: 16px; }
+  .card--day p:not(.card__tag):not(.card__date) { grid-column: 2; grid-row: 3; margin: 0 14px 14px; font-size: 13px; }
+}
 /* タブレット縦：特典の2列と、シマエナガの位置を幅に合わせる */
 @media (min-width: 768px) and (max-width: 1023px) {
   .benefit__steps span { font-size: 12px; letter-spacing: 0; white-space: nowrap; }
