@@ -670,6 +670,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .hero__gift { margin-top: 6px; padding: 3px 16px; }
   .hero__scroll { display: none; }
 }
+/* スマホの折り返し：最後の1〜2文字だけが次の行に落ちないよう、幅に合わせて文字を縮め、言葉の途中で折らない */
+.choices span, .faq__item summary, .spec dt { word-break: keep-all; overflow-wrap: anywhere; }
+.req, .opt { white-space: nowrap; flex: none; }
+@media (max-width: 767px) {
+  .heading { font-size: min(27px, 7vw); letter-spacing: .05em; }
+  .model .subheading { font-size: min(21px, 5.6vw); letter-spacing: .03em; }
+  .btn--lg { padding-inline: 14px; font-size: min(16px, 4.4vw); letter-spacing: .04em; white-space: nowrap; }
+  .event__title, .event__period { white-space: nowrap; }
+  .event__period { font-size: min(18px, 4.4vw); }
+  .choices span { gap: 8px; padding-inline: 10px; font-size: min(15px, 3.8vw); }
+  .spec dt { font-size: min(11.5px, 3.1vw); letter-spacing: 0; }
+  .form__more summary { font-size: min(16px, 4.1vw); }
+  .agree { font-size: min(15px, 3.8vw); }
+}
+@media (max-width: 343px) {
+  .reason h3, .card h4 { font-size: 14px; letter-spacing: 0; }
+  .choices span { gap: 6px; padding-inline: 7px; font-size: 12px; }
+  .agree { font-size: 12px; gap: 6px; }
+  .inline { gap: 3px; font-size: 12px; }
+  .inline select { min-width: 0; padding-inline: 4px; }
+}
 /* フォームに入ったら、下の予約バーを引っこめる（確認ボタンと重なるため） */
 @media (max-width: 767px) {
   .js .sp-bar.is-form { transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
