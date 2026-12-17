@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&text=GRANDOPEN&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=82">
+<link rel="stylesheet" href="css/style.css?v=89">
 </head>
 <body>
 
@@ -116,7 +116,7 @@
 <section class="model paper" id="model">
   <div class="container">
     <p class="eyebrow" data-reveal>Model House</p>
-    <h2 class="heading heading--center" data-reveal>本物の北海道基準を体感<br><span class="heading__accent">全館空調 × W断熱</span></h2>
+    <h2 class="heading heading--center" data-reveal>本物の北海道基準を体感<br><span class="heading__accent heading__accent--3"><span>全館空調 × W断熱</span> <span>× トリプルサッシ</span></span></h2>
     <!-- 鉛筆で家が描かれていき、色がついて完成する -->
     <div class="sketch" id="sketch">
       <figure class="model__house sketch__stage">
@@ -155,13 +155,14 @@
         <ul class="sketch__why" data-reveal>
           <li><strong>全館空調</strong>部屋ごとではなく、家じゅうを同じ温度に。</li>
           <li><strong>W断熱</strong>外の暑さ・寒さを、壁で止める。</li>
+          <li><strong>トリプルサッシ</strong>窓からの暑さ・寒さを、3枚のガラスで抑える。</li>
         </ul>
         <button type="button" class="sketch__again" hidden>もう一度描く</button>
       </div>
     </div>
     <dl class="spec" data-reveal>
       <div class="spec__item"><dt>熱の逃げにくさ&#8203;（UA値）</dt><dd><strong data-count="0.25" data-dec="2">0.25</strong><span>標準</span></dd></div>
-      <div class="spec__item"><dt>断熱等性能等級</dt><dd><strong data-count="6">6</strong><span>等級</span></dd></div>
+      <div class="spec__item"><dt>断熱等性能等級</dt><dd><strong data-count="7">7</strong><span>等級</span></dd></div>
       <div class="spec__item"><dt>HEAT20</dt><dd><strong>G2</strong><span>水準</span></dd></div>
     </dl>
 
@@ -260,7 +261,7 @@
     <div class="price__body" data-reveal>
       <div class="price__plan">
         <h3><span>リム</span>Lim</h3>
-        <p class="price__yen"><span>30坪</span><strong>2,500</strong><span>万円台〜</span></p>
+        <p class="price__yen"><span>30坪</span><strong>2,600</strong><span><small>（税抜）</small>万円台〜</span></p>
         <p class="price__spec"><span>デザイン・設備・全館空調が</span><span>すべて標準。</span></p>
       </div>
       <div class="price__why">
@@ -293,11 +294,24 @@
     <div class="benefit__body">
       <h2 class="subheading" data-reveal>WEBから予約して来場すると、<br>電子ギフトをお渡しします。</h2>
       <ol class="benefit__steps" data-reveal>
-        <li><b><em>1</em>万円分</b><span>WEB予約のうえご来場</span></li>
+        <li><b><em>1</em>万円分</b><span class="benefit__what"><strong>来場・相談</strong>WEB予約のうえご来場</span></li>
         <li class="benefit__plus" aria-hidden="true">＋</li>
-        <li><b><em>1</em>万円分</b><span>会場で建築のご相談</span></li>
+        <li><b><em>1</em>万円分</b><span class="benefit__what"><strong>事前審査申込</strong>住宅ローンの事前審査</span></li>
       </ol>
-      <p class="benefit__note" data-reveal>※初来場で、住宅のご購入を検討されている方が対象です。<br>※ギフトは、ご来場の当日にお渡しします。</p>
+      <p class="benefit__note" data-reveal>※初来場で、住宅のご購入・建築を検討されている方が対象です。<br>※ギフトは、ご来場の当日にお渡しします。</p>
+      <details class="benefit__terms" data-reveal>
+        <summary>特典の対象となる方・ご注意</summary>
+        <p>次の条件をすべて満たす方が対象です。</p>
+        <ul>
+          <li>このページからWEB予約をされた方</li>
+          <li>カワムラホームのモデルハウス・店舗へのご来場が初めてのご家族（1家族1回限り。未成年の方のみのご来場は対象外です）</li>
+          <li>2年以内に、当社の対応エリア内で住宅のご購入・建築を検討されている方</li>
+          <li>ご予約の日時にモデルハウスを見学し、ご来場アンケートにご記入いただいた方</li>
+          <li>当社または他社で、すでにご契約・着工をされていない方</li>
+          <li>ご入居予定の皆さまでご来場いただいた方</li>
+        </ul>
+        <p>ご来場の際は、本人確認書類（運転免許証など）をご提示ください。特典は数に限りがあり、なくなり次第終了します。内容は予告なく変更となる場合があります。</p>
+      </details>
       <a class="btn btn--primary btn--lg" href="#reserve" data-magnet data-reveal>予約して、ギフトを受け取る</a>
     </div>
   </div>
@@ -325,11 +339,10 @@
     <ul class="cards cards--4">
       <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/16</b><i class="dow dow--sat">土</i></p><div class="card__img card__img--product"><img src="assets/dryer.webp" alt="" width="119" height="151" loading="lazy"></div><h4>パナソニック<wbr>家電抽選会</h4><p>3万円クラスの人気ヘアドライヤーが当たる抽選会！</p></li>
       <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/17</b><i class="dow dow--sun">日</i></p><img src="assets/ev-fp.jpg" alt="" width="551" height="368" loading="lazy"><h4>FP相談会</h4><p>ローンや教育費の不安を解消しましょう！</p></li>
-      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/30</b><i class="dow dow--sat">土</i></p><img src="assets/ev-squeeze.jpg" alt="" width="557" height="313" loading="lazy"><h4>スクイーズづくり<wbr>体験</h4><p>ぷにぷに触感に癒やされる手作り体験♪</p></li>
-      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/31</b><i class="dow dow--sun">日</i></p><img src="assets/ev-yoga.jpg" alt="" width="531" height="354" loading="lazy"><h4>坂上ヨガ教室</h4><p>ヨガ体験を親子で一緒に楽しみましょう！</p></li>
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/30</b><i class="dow dow--sat">土</i></p><img src="assets/ev-craft.jpg" alt="" width="720" height="480" loading="lazy"><h4>モノづくり体験</h4><p><span class="nb">ご家族で楽しめる</span><span class="nb">手作り体験♪</span></p></li>
+      <li class="card card--day" data-tilt data-reveal="rise"><p class="card__date"><b>1/31</b><i class="dow dow--sun">日</i></p><img src="assets/ev-babyyoga.jpg" alt="" width="720" height="480" loading="lazy"><h4>ベビーヨガ教室</h4><p>ヨガ体験を親子で一緒に楽しみましょう！<br><b class="card__age">対象年齢 6カ月〜2歳</b></p></li>
     </ul>
     <div class="event__foot" data-reveal>
-      <p class="event__more">このほか、漆喰教室・土地探し相談会も開催します。</p>
       <p class="event__note">※写真はイメージです。　※来場特典はなくなり次第終了となります。あらかじめご了承ください。</p>
     </div>
 
@@ -354,7 +367,6 @@
         <h3 class="access__name">カワムラホーム<br>hit久留米住宅展示場</h3>
         <dl class="access__dl">
           <div><dt>住所</dt><dd>〒830-0021<br>福岡県久留米市篠山町397-6<br>（「久留米大学病院」そば）</dd></div>
-          <div><dt>展示場</dt><dd>営業時間 10:00〜18:00<br>定休日 毎週水曜日（祝日の場合は翌日）</dd></div>
           <div><dt>駐車場</dt><dd>完備（先着順）<br>お車でのご来場も歓迎です。</dd></div>
           <div><dt>お問い合わせ</dt><dd><a class="access__tel" href="tel:0942483955">0942-48-3955</a><br>受付 9:30〜17:30（火・水曜定休）</dd></div>
         </dl>
@@ -367,9 +379,9 @@
 
     <div class="faq">
       <h2 class="subheading" data-reveal>よくある質問</h2>
-      <details class="faq__item" open><summary>電子ギフトは&#8203;どうすれば&#8203;もらえますか？</summary><p>WEB予約のうえご来場で1万円分、会場で建築のご相談をいただくとさらに1万円分、あわせて最大2万円分をプレゼントします。初来場で、住宅のご購入を検討されている方が対象です。</p></details>
+      <details class="faq__item" open><summary>電子ギフトは&#8203;どうすれば&#8203;もらえますか？</summary><p>WEB予約のうえご来場・ご相談で1万円分、住宅ローンの事前審査をお申し込みいただくとさらに1万円分、あわせて最大2万円分をプレゼントします。初来場で、住宅のご購入・建築を検討されている方が対象です。</p></details>
       <details class="faq__item"><summary>予約をしなくても&#8203;見学できますか？</summary><p>はい。オープンイベント期間中（1月16日〜1月31日）は、ご予約なしでもご来場いただけます。電子ギフトの特典は、WEBから事前に来場予約をされた方が対象です。</p></details>
-      <details class="faq__item"><summary>子どもを連れて行っても&#8203;大丈夫ですか？</summary><p>もちろんです。魚釣りゲームやガチャポン、スクイーズづくり体験など、お子さまと一緒に楽しめるイベントをご用意しています。</p></details>
+      <details class="faq__item"><summary>子どもを連れて行っても&#8203;大丈夫ですか？</summary><p>もちろんです。魚釣りゲームやガチャポン、モノづくり体験など、お子さまと一緒に楽しめるイベントをご用意しています。</p></details>
       <details class="faq__item"><summary>土地が決まっていなくても&#8203;相談できますか？</summary><p>ご相談いただけます。資金計画・土地探し・プラン相談を、1日でまとめてお話しできます。</p></details>
       <details class="faq__item"><summary>駐車場はありますか？</summary><p>展示場に駐車場を完備しています。先着順となりますので、あらかじめご了承ください。</p></details>
     </div>
@@ -420,7 +432,7 @@
               <select id="f-date" name="date" required aria-label="来場希望日"><option value="">日付を選択</option></select>
               <select id="f-time" name="time" required aria-label="来場希望時間"><option value="">時間を選択</option></select>
             </div>
-            <p class="field__hint">1月16日(土)以降の日付をお選びいただけます。水曜日は展示場の定休日です。<br><span>ご予約後の日時変更もできます。ご夫婦の予定が決まる前でも大丈夫です。</span></p>
+            <p class="field__hint">1月16日(土)以降の日付をお選びいただけます。水曜日はお選びいただけません。<br><span>ご予約後の日時変更もできます。ご夫婦の予定が決まる前でも大丈夫です。</span></p>
             <p class="field__error" id="e-date"></p>
           </div>
           <details class="form__more">
@@ -497,7 +509,8 @@
     <img class="site-footer__logo" src="assets/logo-white.png" alt="Kawamura Home カワムラホーム" width="776" height="134" loading="lazy">
     <div class="site-footer__cols">
       <div><p class="site-footer__name">カワムラホーム hit久留米住宅展示場</p><p>〒830-0021 久留米市篠山町397-6「久留米大学病院」そば</p></div>
-      <div><p class="site-footer__name">カワムラホーム 福岡久留米店</p><p>〒839-0863 福岡県久留米市国分町817-1<br>TEL 0942-48-3955　受付 9:30〜17:30（火・水曜定休）</p></div>
+      <div><p class="site-footer__name">カワムラホーム 福岡久留米店</p><p>〒839-0863 福岡県久留米市国分町817-1<br><span class="nb">TEL 0942-48-3955　</span><span class="nb">受付 9:30〜17:30（火・水曜定休）</span></p></div>
+      <div><p class="site-footer__name">カワムラホーム 福岡天神店</p><p>〒810-0001 福岡県福岡市中央区天神5丁目7-3<br>福岡天神北ビル1F<br><span class="nb">TEL 0120-659-900　</span><span class="nb">受付 9:30〜17:30（火・水曜定休）</span></p></div>
     </div>
     <p class="site-footer__license">特定建設業許可：国土交通大臣許可（特-7）第29785号　一級建築士事務所：知事（上）第127号　宅地建物取引業：国土交通大臣(1)第11077号</p>
     <p class="site-footer__copy">&copy; Kawamura Home</p>
@@ -509,9 +522,9 @@
   <a class="sp-bar__reserve" href="#reserve"><small>最大2万円分の電子ギフト</small>来場予約する</a>
 </div>
 
-<script src="js/sculpture.js?v=82"></script>
-<script src="js/ground.js?v=82"></script>
-<script src="js/forest.js?v=82"></script>
-<script src="js/main.js?v=82"></script>
+<script src="js/sculpture.js?v=89"></script>
+<script src="js/ground.js?v=89"></script>
+<script src="js/forest.js?v=89"></script>
+<script src="js/main.js?v=89"></script>
 </body>
 </html>

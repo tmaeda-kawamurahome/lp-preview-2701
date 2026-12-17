@@ -9,6 +9,14 @@
   var ctx = canvas.getContext('2d');
   var hero = document.getElementById('hero');
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* スマホ・タブレット用の軽い描き方：
+     ①森は動いたときだけ描き直し、降る雪は別の小さなcanvasに描く ②遠くの木の影と本数を減らす ③ヒーローのあとの森は動かさない */
+  var LITE = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+  var snowCv = null, sctx = null, groundCv = null;   // groundCv：雪面のcanvas。森のcanvasへ写さず、すぐ後ろの層としてそのまま見せる
+  if (LITE) {
+    snowCv = document.createElement('canvas'); snowCv.className = 'forest forest--snow'; snowCv.setAttribute('aria-hidden', 'true');
+    canvas.parentNode.insertBefore(snowCv, canvas.nextSibling); sctx = snowCv.getContext('2d');
+  }
 
   var W = 0, H = 0, DPR = 1, AX = 1;
   var R = 64;                 // 木の配置が一巡する奥行き
@@ -26,6 +34,7 @@
   var ready = false, built = false, readyCbs = [];
   // 歩き出してから引っかからないよう、読み込み画面の裏で道のりの要所を1コマずつ描き、GPUの準備を先に済ませる（数字はスクロールの進み）
   var warm = [0.05, 0.085, 0.105, 0.12, 0.14, 0.157, 0.18, 0.21, 0.252, 0.275, 0.3, 0.4, 0.5, 0.62, 0.76, 0.82, 0.95, 0];
+  if (LITE) warm = [0.085, 0.12, 0.157, 0.21, 0.3, 0.62, 0.95, 0];
   Object.keys(SRC).forEach(function (k) {
     var im = new Image();
     im.onload = im.onerror = function () { if (--pending === 0) assetsLoaded(); };
@@ -66,8 +75,8 @@
     var sh = SHADOW[k]; if (!sh || al <= 0.004) return;
     var dzT = Math.max(dz - hW * 0.5, dz * 0.42), xB = sX(xW, dz), yB = gY(dz), xT = sX(xW - hW * 0.3, dzT), yT = gY(dzT);
     ctx.globalAlpha = al;
-    ctx.save(); ctx.transform(w * (1 + dz / dzT) * 0.5 * (flip ? -1 : 1), 0, xB - xT, yB - yT, xT, yT); ctx.drawImage(sh, -0.5, 0, 1, 1); ctx.restore();
-    ctx.globalAlpha = 1;
+    ctx.setTransform(DPR * w * (1 + dz / dzT) * 0.5 * (flip ? -1 : 1), 0, DPR * (xB - xT), DPR * (yB - yT), DPR * xT, DPR * yT); ctx.drawImage(sh, -0.5, 0, 1, 1);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
   }
 
   function assetsLoaded() {
@@ -112,11 +121,11 @@
         if (z > d.z - 7.5 && z < d.z + 1 && Math.abs(x - d.x) < 1.35) x = d.x + (d.x < 0 ? -1 : 1) * (1.35 + rand() * 1.6);   // 道とは反対側へ
       });
       DEER_W.forEach(function (d) { if (Math.abs(z - d.z) < 1.2 && Math.abs(x - d.x) < 0.9) x = d.x + (x < d.x ? -1 : 1) * 1.1; });
-      trees.push({ z: z, x: x, x0: x, h: 2.0 + rand() * 1.9, k: kinds[Math.floor(rand() * kinds.length)], flip: rand() < 0.5, sway: rand() * 6.28 });
+      trees.push({ odd: trees.length % 2, z: z, x: x, x0: x, h: 2.0 + rand() * 1.9, k: kinds[Math.floor(rand() * kinds.length)], flip: rand() < 0.5, sway: rand() * 6.28 });
     }
     for (var j = 0; j < 16; j++) {   // 奥の木立
       var s2 = j % 2 ? -1 : 1;
-      trees.push({ z: 3 + rand() * (R - 3), x: s2 * (4.2 + rand() * 3.4), h: 2.7 + rand() * 0.9, k: 'wall', flip: s2 > 0, sway: 0 });
+      trees.push({ odd: trees.length % 2, z: 3 + rand() * (R - 3), x: s2 * (4.2 + rand() * 3.4), h: 2.7 + rand() * 0.9, k: 'wall', flip: s2 > 0, sway: 0 });
     }
   })();
 
@@ -173,7 +182,7 @@
   }
   /* 文字の根もとを埋める吹きだまり：風で寄せられた高さのむら、逆光のふち、根もとの影、文字の下のほうに吹きつけた雪 */
   function buildDrift(data, cw, ch, capH, base, pad) {
-    var Q = 2, mg = capH * 0.6, up = capH * 0.17, dn = capH * 0.26, w = Math.ceil((cw + mg * 2) * Q), h = Math.ceil((up + dn) * Q);
+    var Q = LITE ? 1.4 : 2, mg = capH * 0.6, up = capH * 0.17, dn = capH * 0.26, w = Math.ceil((cw + mg * 2) * Q), h = Math.ceil((up + dn) * Q);
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data, x, y, i;
     var hs = function (a, b) { var n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
@@ -344,7 +353,7 @@
   /* ---------- 雪 ---------- */
   var flakes = [], flakeImg = null;
   function buildSnow() {
-    var n = REDUCE ? 70 : (W < 700 ? 150 : 300);
+    var n = REDUCE ? 70 : LITE ? 100 : (W < 700 ? 150 : 300);
     flakes = [];
     for (var i = 0; i < n; i++) flakes.push({ x: Math.random(), y: Math.random(), d: 0.25 + Math.pow(Math.random(), 2.2) * 0.75, p: Math.random() * 6.28 });
     flakeImg = document.createElement('canvas'); flakeImg.width = flakeImg.height = 48;
@@ -383,12 +392,14 @@
   }
 
   /* ---------- サイズ ---------- */
+  var drawn = '';             // 最後に森を描いたときの状態（同じなら描き直さない）
   function baseDPR() { return Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 1.25); }
   function resize() {
     var w = window.innerWidth, h = window.innerHeight;
     if (w === W && Math.abs(h - H) < 120 && W) return;   // スマホのアドレスバー伸縮では作り直さない
     W = w; H = h; DPR = baseDPR() * Q.k;
-    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); drawn = '';
+    if (snowCv) { snowCv.width = W; snowCv.height = H; }
     AX = clamp((W / H) / 1.5, 0.55, 1);
     var stop = HOUSE_STOP[isTall() ? 1 : 0]; KEYS[6][1] = stop[0]; KEYS[7][1] = stop[1];
     buildSnow(); layoutTrees();
@@ -439,10 +450,17 @@
     // 雪原
     var gr = ctx.createLinearGradient(0, horizon, 0, H);
     gr.addColorStop(0, rgb(M.fog)); gr.addColorStop(0.5, rgb(mixRGB(M.fog, M.near, 0.7))); gr.addColorStop(1, rgb(M.near));
-    ctx.fillStyle = gr; ctx.fillRect(0, horizon, W, H - horizon);
+    var layer = LITE && heroMode && S.mood <= 0.01 && window.Ground && window.Ground.ok;   // 時間帯の色（乗算）がかからない場面だけ、雪面を別の層にする
+    if (layer) ctx.clearRect(0, horizon + 1, W, H); else { ctx.fillStyle = gr; ctx.fillRect(0, horizon, W, H - horizon); }
     // 踏みあと（けもの道）
-    var gImg = window.Ground ? window.Ground.render({ W: W, H: H, dpr: DPR, camX: camX, camZ: cam.z, eye: eye, unit: unit, horizon: horizon, far: M.fog, near: M.near, t: REDUCE ? 0 : S.t }) : null;
-    if (gImg) ctx.drawImage(gImg, 0, 0, W, H);   // 起伏・風紋・きらめきまで計算した雪面
+    var gImg = window.Ground ? window.Ground.render({ W: W, H: H, dpr: LITE ? DPR * 0.75 : DPR, camX: camX, camZ: cam.z, eye: eye, unit: unit, horizon: horizon, far: M.fog, near: M.near, t: REDUCE ? 0 : S.t }) : null;
+    if (gImg && LITE && groundCv !== gImg) {
+      groundCv = gImg; gImg.className = 'forest forest--ground'; gImg.setAttribute('aria-hidden', 'true'); canvas.parentNode.insertBefore(gImg, canvas);
+      canvas.style.background = 'none';
+    }
+    if (layer && !gImg) { ctx.fillStyle = gr; ctx.fillRect(0, horizon, W, H - horizon); }
+    if (gImg && layer) { /* 後ろの層に出ている */ }
+    else if (gImg) ctx.drawImage(gImg, 0, 0, W, H);   // 起伏・風紋・きらめきまで計算した雪面
     else {
       var vx = sX(0, 60), pathW = W * 0.5;
       var pg = ctx.createLinearGradient(0, horizon, 0, H);
@@ -452,7 +470,7 @@
 
     drawBackdrop(M, horizon, camX);
     // 遠くを飛ぶ鳥
-    if (S.mood < 0.6) drawBirds(horizon);
+    if (S.mood < 0.6 && !LITE) drawBirds(ctx, horizon);
 
     tintSil(M.fog);
 
@@ -461,7 +479,7 @@
     for (i = 0; i < trees.length; i++) {
       var tr = trees[i];
       dz = ((tr.z - cam.z) % R + R) % R;
-      if (dz < 0.3 || dz > 46) continue;
+      if (dz < 0.3 || dz > 46 || (LITE && (dz > 40 || tr.odd && dz > 22))) continue;
       list.push({ t: 0, dz: dz, o: tr });
     }
     if (heroMode) {
@@ -519,25 +537,30 @@
       }
     }
 
-    drawSnow(dt, horizon);
+    if (!LITE) drawSnow(ctx, dt, horizon);
   }
 
   function drawTree(tr, dz, sX, gY, unit, horizon) {
     var im = IMG[tr.k]; if (!im || !im.naturalWidth) return;
     var h = tr.h * unit / dz, w = h * im.naturalWidth / im.naturalHeight;
     var x = sX(tr.x * AX, dz), y = gY(dz);
-    if (x + w < -20 || x - w > W + 20) return;
-    var a = clamp((dz - 0.3) / 1.0, 0, 1), fs = fogOn(dz, y, horizon), fa = fogOn(dz, y - h * 0.5, horizon);
+    var half = LITE ? w * 0.52 : w;                                  // 画面の外に出きった木は描かない（影は近くの木だけ少し広めに残す）
+    if (LITE && dz < 6) half = w * 0.8;
+    if (x + half < -20 || x - half > W + 20) return;
+    var a = clamp((dz - 0.3) / 1.0, 0, 1) * (LITE ? 1 - (tr.odd ? smooth(15, 22, dz) : smooth(33, 40, dz)) : 1), fs = fogOn(dz, y, horizon), fa = fogOn(dz, y - h * 0.5, horizon);
     // 足もとの影
-    castShadow(tr.k, tr.x * AX, dz, tr.h, w * 0.92, tr.flip, 0.42 * a * (1 - fs), sX, gY);
-    ctx.globalAlpha = 0.12 * a * (1 - fs); ctx.fillStyle = '#7f95b8';
-    ctx.beginPath(); ctx.ellipse(x, y, w * 0.3, Math.max(1, w * 0.045), 0, 0, 6.283); ctx.fill();
+    var sh = LITE ? 1 - smooth(13, 18, dz) : 1;
+    if (sh > 0) {
+      castShadow(tr.k, tr.x * AX, dz, tr.h, w * 0.92, tr.flip, 0.42 * a * sh * (1 - fs), sX, gY);
+      ctx.globalAlpha = 0.12 * a * sh * (1 - fs); ctx.fillStyle = '#7f95b8';
+      ctx.beginPath(); ctx.ellipse(x, y, w * 0.3, Math.max(1, w * 0.045), 0, 0, 6.283); ctx.fill();
+    }
     ctx.globalAlpha = a;
     var sway = REDUCE ? 0 : Math.sin(S.t * 0.6 + tr.sway) * 0.004;
-    ctx.save(); ctx.translate(x, y + h * 0.045); ctx.transform(tr.flip ? -1 : 1, 0, sway, 1, 0, 0);
+    ctx.setTransform(DPR * (tr.flip ? -1 : 1), 0, DPR * sway, DPR, DPR * x, DPR * (y + h * 0.045));
     ctx.drawImage(h * DPR < SMALL[tr.k].height * 1.1 ? SMALL[tr.k] : h * DPR < MID[tr.k].height ? MID[tr.k] : im, -w / 2, -h, w, h);
     if (fa > 0.006) { ctx.globalAlpha = a * fa; ctx.drawImage(SIL[tr.k], -w / 2, -h, w, h); }
-    ctx.restore(); ctx.globalAlpha = 1;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
   }
 
   function drawText(dzF, horizon, unit, camX, gY) {
@@ -548,7 +571,7 @@
 
     // 質感つきの立体（WebGL）を、この奥行きの順番で重ねる
     var still = !!T.photo && cam.z < 0.35;                 // 最初の画面は写真だけで足りるので、立体の計算を休む
-    var glImg = T.gl && !still ? window.Sculpture.render({ W: W, H: H, dpr: DPR, camX: camX, dzF: dzF, D: D, k: k, unit: unit, horizon: horizon, eye: (gY(1) - horizon) / unit, oMix: smooth(1.2, 3.6, cam.z), detail: smooth(1.5, 4.5, cam.z), air: AIR * (1 - smooth(1.8, 4.6, cam.z)) }) : null;
+    var glImg = T.gl && !still ? window.Sculpture.render({ W: W, H: H, dpr: LITE ? DPR * 0.8 : DPR, camX: camX, dzF: dzF, D: D, k: k, unit: unit, horizon: horizon, eye: (gY(1) - horizon) / unit, oMix: smooth(1.2, 3.6, cam.z), detail: smooth(1.5, 4.5, cam.z), air: AIR * (1 - smooth(1.8, 4.6, cam.z)) }) : null;
     if (glImg) ctx.drawImage(glImg, 0, 0, W, H);
     // 最初の画面では、撮影された1枚の写真そのものを見せる。歩き出すと、同じ表面をもつ立体へなめらかに移る
     var wp = T.photo && (glImg || still) && front ? 1 - smooth(0.35, 2.2, cam.z) : 0;
@@ -686,15 +709,15 @@
     var side = it.n % 2 ? 1 : -1;
     var wx = Math.sin(it.n * 0.42) * 0.34 + side * 0.035;
     var x = sX(wx, dz), y = gY(dz), r = 0.036 * unit / dz, rs = Math.min(0.5, 0.5 * 0.64 / dz);
-    var tg = ctx.createLinearGradient(0, y - r * rs, 0, y + r * rs);          // 逆光のくぼみ：奥の壁はかげ、手前のふちは明るい
-    tg.addColorStop(0, 'rgba(116,138,176,.75)'); tg.addColorStop(0.55, 'rgba(150,170,204,.4)'); tg.addColorStop(1, 'rgba(255,255,255,.5)');
+    var tg = LITE ? 'rgba(150,168,202,.5)' : ctx.createLinearGradient(0, y - r * rs, 0, y + r * rs);          // 逆光のくぼみ：奥の壁はかげ、手前のふちは明るい
+    if (!LITE) tg.addColorStop(0, 'rgba(116,138,176,.75)'), tg.addColorStop(0.55, 'rgba(150,170,204,.4)'), tg.addColorStop(1, 'rgba(255,255,255,.5)');
     ctx.globalAlpha = 0.6 * clamp((dz - 0.5) / 1.2, 0, 1) * smooth(16, 9, dz) * Math.exp(-Math.max(0, fogD(dz) - fogNext));
     ctx.fillStyle = tg;
     ctx.beginPath(); ctx.ellipse(x, y, r, r * rs, side * 0.08, 0, 6.283); ctx.fill();
     ctx.globalAlpha = 1;
   }
 
-  function drawBirds(horizon) {
+  function drawBirds(ctx, horizon) {
     ctx.strokeStyle = 'rgba(86,98,120,.5)'; ctx.lineCap = 'round';
     var bx = ((S.t * 0.012 + 0.2) % 1.4 - 0.2) * W, by = horizon * 0.3;
     for (var i = 0; i < 5; i++) {
@@ -705,7 +728,7 @@
     }
   }
 
-  function drawSnow(dt, horizon) {
+  function drawSnow(ctx, dt, horizon) {
     var vpx = W / 2, vpy = horizon, rush = clamp(cam.vz * 0.05, -0.6, 2.6);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
@@ -752,10 +775,10 @@
   /* ---------- 画質の自動調整 ----------
      描画が追いつかない端末では、森の解像度だけを少しずつ下げる（文字やボタンはHTMLなので、ぼけない）。
      下げても速くならないとき（省電力で毎秒30コマに抑えられている端末など）は元に戻して、そこで終わる。 */
-  var Q = { k: 1, gaps: [], prev: 0, off: false, skip: 30 };
+  var Q = { k: LITE ? 0.84 : 1, gaps: [], prev: 0, off: false, skip: 30 };
   function setScale(k) {
     Q.k = k; DPR = baseDPR() * k;
-    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); drawn = '';
   }
   function tune(gap) {
     if (Q.off) return;
@@ -768,7 +791,7 @@
   }
 
   /* ---------- 毎フレーム ---------- */
-  var last = 0, started = false;
+  var last = 0, started = false, odd = false, snowDt = 0, sharp = false, wasMoving = false, restAt = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     var gap = now - last, dt = Math.min(0.05, gap / 1000 || 0.016); last = now;
@@ -777,13 +800,13 @@
       if (warm.length) { S.ps = warm.shift(); cam.z = camAt(S.ps); cam.x = camXAt(S.ps); cam.vz = 0; draw(0); return; }
       ready = true; readyCbs.forEach(function (f) { f(); });
     }
-    if (S.visible) tune(gap);
+    if (S.visible && !LITE) tune(gap);
     S.t += dt;
     var p = 1;
     if (hero) { var r = hero.getBoundingClientRect(); p = clamp(-r.top / Math.max(1, r.height - window.innerHeight), 0, 1); }
     S.p = p;
     var rt = Math.min(0.12, gap / 1000 || 0.016);                  // 追いつく速さは、コマ数が落ちても変わらないように実時間で決める
-    var k = REDUCE ? 1 : 1 - Math.exp(-9.5 * rt);
+    var k = REDUCE ? 1 : 1 - Math.exp((LITE ? -18 : -9.5) * rt);     // 指のスクロールはもともとなめらかなので、遅れずについていく
     S.ps += (p - S.ps) * k;
     if (Math.abs(p - S.ps) < 0.0002) S.ps = p;
     var kp = 1 - Math.exp(-4.5 * rt);
@@ -796,12 +819,29 @@
       cam.x = camXAt(S.ps);
     } else {                                   // 家の中に入ったあとは、森をゆっくり流す
       S.wander += dt * (REDUCE ? 0 : 0.22);
-      cam.z = 70 + S.wander + (window.pageYOffset / window.innerHeight) * 0.5;
+      cam.z = LITE ? 82 : 70 + S.wander + (window.pageYOffset / window.innerHeight) * 0.5;
       cam.x = 0;
     }
     cam.vz = Math.abs(cam.z - z0) > 20 ? 0 : (cam.z - z0) / dt;
     updateOverlay(S.ps);
-    if (S.visible) draw(dt);
+    if (S.visible && !LITE) draw(dt);
+    else if (S.visible) {
+      if (Math.abs(S.moodT - S.mood) < 0.004) S.mood = S.moodT;
+      var now2 = [cam.z.toFixed(4), cam.x.toFixed(4), S.mood.toFixed(3), S.ps >= 0.9995, text ? 1 : 0].join(), moved = now2 !== drawn;
+      if (moved) {
+        if (sharp) { sharp = false; setScale(Q.k); } else if (wasMoving) tune(gap);
+        draw(dt); drawn = now2; restAt = now + 300;
+      } else if (Q.k < 1 && !sharp && now > restAt) {                // 動いているあいだ粗くしていた端末では、止まったらくっきり描き直す
+        var qk = Q.k; setScale(1); Q.k = qk; sharp = true; draw(0); drawn = now2;
+      }
+      wasMoving = moved;
+      odd = !odd; snowDt += dt;
+      if (moved || odd) {                                           // 止まっているあいだの雪は1コマおき
+        sctx.clearRect(0, 0, W, H);
+        if (S.mood < 0.6 && S.ps < 0.9995) drawBirds(sctx, H * 0.58);
+        drawSnow(sctx, snowDt, H * 0.58); snowDt = 0;
+      }
+    }
     if (!started) { started = true; document.documentElement.classList.add('forest-ready'); }
   }
 
@@ -809,6 +849,7 @@
   window.Forest = {
     onReady: function (f) { if (ready) f(); else readyCbs.push(f); },
     setMood: function (m) { S.moodT = m; },
+    snapMood: function (m) { if (LITE && !S.visible) S.mood = S.moodT = m; },   // 見えていないあいだに時間帯を切りかえておく（見えてから塗り直し続けない）
     setVisible: function (v) { S.visible = v; },
     get progress() { return S.ps; },
     get sculpture() { return text ? { edges: text.edges.length, twoRows: text.two, webgl: text.gl, photo: !!text.photo, ground: !!(window.Ground && window.Ground.ok) } : null; }

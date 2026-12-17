@@ -139,7 +139,7 @@
     // 森が見えている区間だけ描画する
     seen = new Set();
     var fo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      entries.forEach(function (en) { if (en.isIntersecting) { seen.add(en.target); if (window.Forest && en.target.dataset.mood !== undefined) window.Forest.snapMood(+en.target.dataset.mood); } else seen.delete(en.target); });
       updateForest();
     });
     $$('[data-forest]').forEach(function (el) { fo.observe(el); });
@@ -244,7 +244,7 @@
       var enter = r.top > 1 ? 0 : window.Forest ? smooth(0.93, 0.992, window.Forest.progress) : 1;
       keep(room, enter); room.classList.toggle('is-on', enter > 0.5);
       var cover = enter > 0.996 && r.bottom >= window.innerHeight - 1; if (cover !== roomCover) { roomCover = cover; updateForest(); }
-      if (ps < 0 || REDUCE) ps = p; else { ps += (p - ps) * (1 - Math.exp(-9.5 * dt)); if (Math.abs(p - ps) < 0.0002) ps = p; }
+      if (ps < 0 || REDUCE) ps = p; else { ps += (p - ps) * (1 - Math.exp((FINE ? -9.5 : -18) * dt)); if (Math.abs(p - ps) < 0.0002) ps = p; }
       apply(ps);
       if (REDUCE || !enter) return;
       if (snow._o) drawSnow(Math.min(dt, 0.05), time);
@@ -324,7 +324,8 @@
   /* 特典チケット：カーソルで傾き、光が走る */
   var ticket = $('ticket');
   if (ticket && !REDUCE) {
-    var tHover = false;
+    var tHover = false, tSeen = !('IntersectionObserver' in window);
+    if (!tSeen) new IntersectionObserver(function (e) { tSeen = e[e.length - 1].isIntersecting; }).observe(ticket.parentNode);   // 見えているときだけ計算する
     window.addEventListener('pointermove', function (e) {
       var r = ticket.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
@@ -334,7 +335,7 @@
       ticket.style.setProperty('--sx', (px * 120).toFixed(1) + '%');
     }, { passive: true });
     window.addEventListener('scroll', function () {       // タッチ端末ではスクロールで光らせる
-      if (tHover) return;
+      if (tHover || !tSeen) return;
       var r = ticket.getBoundingClientRect(), t = clamp(1 - (r.top + r.height / 2) / window.innerHeight, 0, 1);
       ticket.style.setProperty('--sx', ((t - 0.5) * 140).toFixed(1) + '%'); ticket.style.setProperty('--ry', ((t - 0.5) * -26).toFixed(2) + 'deg');
     }, { passive: true });

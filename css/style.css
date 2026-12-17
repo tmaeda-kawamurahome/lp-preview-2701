@@ -691,6 +691,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .inline { gap: 3px; font-size: 12px; }
   .inline select { min-width: 0; padding-inline: 4px; }
 }
+/* スマホ・タブレット：動く背景の上でぼかしを計算し続けると重いので、すりガラスと電飾のぼかしを、見た目の近い塗りに替える */
+.forest--snow { background: none; pointer-events: none; }
+@media (max-width: 767px), (pointer: coarse) {
+  .consult__list li, .reserve__perks li, .reserve .lead, .reserve__card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .consult__list li { background: rgba(62, 74, 118, .42); }
+  .reserve__perks li, .reserve .lead { background: rgba(250, 252, 255, .88); }
+  .reserve__perks li.is-gift { background: #ffe94d; }
+  .reserve__card { background: rgba(250, 252, 255, .9); }
+  .lights circle { filter: none; stroke: rgba(255, 197, 90, .3); stroke-width: 9; paint-order: stroke; }
+}
 /* フォームに入ったら、下の予約バーを引っこめる（確認ボタンと重なるため） */
 @media (max-width: 767px) {
   .js .sp-bar.is-form { transform: translateY(110%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s; }
@@ -751,3 +761,33 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .squirrel img, .lights circle, .model__glow, .hero__scroll i, .loader__bar i { animation: none !important; }
   .ticket, .btn { transition: none !important; }
 }
+
+/* ---------- 赤字の反映（v88） ---------- */
+.heading__accent--3 > span { display: inline-block; white-space: nowrap; }
+@media (min-width: 768px) { .heading__accent--3 { font-size: min(1.22em, 4.1vw); } }
+.nb { display: inline-block; }
+.price__yen span:last-child { position: relative; }
+.price__yen small { position: absolute; left: -.3em; bottom: calc(100% + 8px); font-size: .74em; }
+.benefit__steps .benefit__what { display: grid; gap: 2px; font-size: 12.5px; }
+.benefit__what strong { font-size: 17px; font-weight: 700; letter-spacing: .06em; color: var(--ink); }
+.benefit__note { margin-bottom: 14px; }
+.benefit__terms { margin: 0 0 32px; border: 1px solid rgba(60, 45, 35, .22); background: rgba(255, 253, 249, .55); font-size: 13px; line-height: 1.8; }
+.benefit__terms summary { cursor: pointer; list-style: none; position: relative; padding: 11px 44px 11px 18px; font-size: 14px; font-weight: 700; }
+.benefit__terms summary::-webkit-details-marker { display: none; }
+.benefit__terms summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: translateY(-70%) rotate(45deg); transition: transform .3s; }
+.benefit__terms[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.benefit__terms p { padding: 0 18px 12px; }
+.benefit__terms ul { padding: 0 18px 12px 36px; list-style: disc; }
+.benefit__terms li + li { margin-top: 4px; }
+.card__age { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--ink); }
+/* 「全館空調・W断熱・トリプルサッシ」は見出しを上に置く。広い画面では横に3つ */
+.sketch__why li { padding: 12px 10px; }
+.sketch__why strong { display: block; margin: 0; font-size: 18px; }
+@media (max-width: 600px) { .sketch__why li { font-size: 13px; letter-spacing: 0; } }
+@media (min-width: 900px) {
+  .sketch__why { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1080px; margin-inline: auto; gap: 14px; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 32px; }
+}
+/* 縦書きの会場名がミシン目に重ならないように（縦書きでは margin-block が左右に効いて幅を削っていた） */
+.ticket__stub { margin: 0; line-height: 1.3; }
+@media (max-width: 767px) { .ticket__stub { gap: 4px; } }
